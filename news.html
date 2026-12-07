@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News &amp; Activities | Deir Abi Said Secondary School for Boys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-light: #193f63;
+      --gold: #D4AF37;
+      --gold-light: #f3df9b;
+      --gold-soft: #f5ebd0;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #182635;
+      --muted: #5c6d7e;
+      --border: #dfe6ee;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: ltr;
+    }
+
+    h1, h2, h3, h4, .brand-title, .filter-btn {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy-dark);
+      color: #e6edf5;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .gold-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Header & Navigation */
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(9, 26, 43, 0.22);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.main-nav a {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #e8eef5;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav.main-nav a:hover {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom-color: rgba(212, 175, 55, 0.6);
+    }
+
+    nav.main-nav a.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-bottom-color: var(--gold);
+    }
+
+    /* Page Hero */
+    .page-hero {
+      background:
+        radial-gradient(circle at 18% 25%, rgba(212, 175, 55, 0.14), transparent 45%),
+        linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 46px 0 42px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #d0dce8;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb span.sep {
+      color: var(--gold);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 span {
+      color: var(--gold);
+    }
+
+    .page-hero p {
+      max-width: 760px;
+      color: #e1e9f2;
+      font-size: 1.05rem;
+    }
+
+    /* Main Content */
+    main {
+      padding: 36px 0 58px;
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .accent-bar {
+      width: 6px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .news-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .news-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #7c5d09;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .news-card h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .news-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #d8e2ec;
+      padding: 34px 0 22px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #a9bacb;
+    }
+
+    @media (max-width: 992px) {
+      .news-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: 0.84rem;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .brand-title {
+        font-size: 0.98rem;
+      }
+
+      nav.main-nav {
+        width: 100%;
+        gap: 6px;
+      }
+
+      nav.main-nav a {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+
+      .section-box,
+      .news-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-badge">
+        <span class="gold-dot"></span>
+        <span>Deir Abi Said Secondary School for Boys — News &amp; Activities</span>
+      </div>
+      <div>Following School Events &amp; Announcements</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-title">Deir Abi Said Secondary School for Boys</div>
+        <div class="brand-sub">News &amp; Student Activities</div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="news.html" class="active">News</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <span>News</span>
+      </div>
+      <h1>School <span>News &amp; Activities</span></h1>
+      <p>
+        Latest updates from Deir Abi Said Secondary School for Boys and student activities in Al-Kourah District.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-box">
+      <div class="section-head">
+        <div class="title-wrap">
+          <span class="accent-bar"></span>
+          <h2>Latest News &amp; Announcements</h2>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="newsFilters">
+        <button type="button" class="filter-btn active" data-cat="all">All</button>
+        <button type="button" class="filter-btn" data-cat="academic">Academic</button>
+        <button type="button" class="filter-btn" data-cat="activities">Activities</button>
+        <button type="button" class="filter-btn" data-cat="announcements">Announcements</button>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        <article class="news-card" data-cat="academic">
+          <span class="news-badge">Academic</span>
+          <h3>Period &amp; Break Timing for Classes</h3>
+          <p>Grades 4 to 10 follow a 35-minute period schedule with one 15-minute break to organize the school day.</p>
+        </article>
+
+        <article class="news-card" data-cat="activities">
+          <span class="news-badge">Activities</span>
+          <h3>Cultural &amp; Sports Activities for Students</h3>
+          <p>School committees continue organizing classroom and extracurricular events to encourage teamwork and discipline.</p>
+        </article>
+
+        <article class="news-card" data-cat="announcements">
+          <span class="news-badge">Announcements</span>
+          <h3>Parent Follow-Up &amp; Administrative Contact</h3>
+          <p>Parents and guardians can send inquiries or visit requests directly through the contact page.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Deir Abi Said Secondary School for Boys</h4>
+          <p>Supporting students on their educational path and sharing key news and dates with families.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Site Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact &amp; Hours</h4>
+          <ul>
+            <li>Deir Abi Said — Al-Kourah District</li>
+            <li>Sun – Thu: 07:45 AM – 01:30 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>All Rights Reserved &copy; Deir Abi Said Secondary School for Boys</span>
+        <span>Navy &amp; Gold Identity</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const filterBtns = document.querySelectorAll("#newsFilters .filter-btn");
+    const cards = document.querySelectorAll("#newsGrid .news-card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        cards.forEach((card) => {
+          card.style.display = (cat === "all" || card.dataset.cat === cat) ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

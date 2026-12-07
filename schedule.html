@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule &amp; Hours | Deir Abi Said Secondary School for Boys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-light: #193f63;
+      --gold: #D4AF37;
+      --gold-light: #f3df9b;
+      --gold-soft: #f5ebd0;
+      --gold-hover: #be9821;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #182635;
+      --muted: #5c6d7e;
+      --border: #dfe6ee;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: ltr;
+    }
+
+    h1, h2, h3, h4, .brand-title, .btn, .tab-btn, .filter-btn, th {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy-dark);
+      color: #e6edf5;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .gold-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Header & Navigation */
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(9, 26, 43, 0.22);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.main-nav a {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #e8eef5;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav.main-nav a:hover {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom-color: rgba(212, 175, 55, 0.6);
+    }
+
+    nav.main-nav a.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-bottom-color: var(--gold);
+    }
+
+    /* Page Hero */
+    .page-hero {
+      background:
+        radial-gradient(circle at 18% 25%, rgba(212, 175, 55, 0.14), transparent 45%),
+        linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 46px 0 42px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #d0dce8;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb span.sep {
+      color: var(--gold);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 span {
+      color: var(--gold);
+    }
+
+    .page-hero p {
+      max-width: 760px;
+      color: #e1e9f2;
+      font-size: 1.05rem;
+    }
+
+    /* Main Content */
+    main {
+      padding: 36px 0 58px;
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .accent-bar {
+      width: 6px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Bell Cards */
+    .bells-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .bell-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 15px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bell-card.break-card {
+      border-top-color: var(--gold);
+      background: #fffdf6;
+    }
+
+    .bell-card:hover {
+      transform: translateY(-2px);
+      border-top-color: var(--gold);
+    }
+
+    .bell-label {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+
+    .bell-time {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      color: #7c5d09;
+      background: var(--gold-soft);
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+
+    .bell-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Weekly Schedule Controls */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    select.form-select, input.form-input {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid #c9d4e0;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    select.form-select:focus, input.form-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.12);
+    }
+
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-print {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--gold-hover);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+      background: #fff;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafbfd;
+    }
+
+    tbody tr:hover {
+      background: #fdf9ec;
+    }
+
+    .period-pill {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 7px;
+    }
+
+    .subject-name {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .grade-tag {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Exams */
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+    }
+
+    /* Guidelines */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .note-card {
+      border-left: 4px solid var(--gold);
+      background: var(--bg);
+      padding: 16px 18px;
+      border-radius: 10px;
+    }
+
+    .note-card h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .note-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #d8e2ec;
+      padding: 34px 0 22px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #a9bacb;
+    }
+
+    @media (max-width: 992px) {
+      .bells-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .notes-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: 0.84rem;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .brand-title {
+        font-size: 0.98rem;
+      }
+
+      nav.main-nav {
+        width: 100%;
+        gap: 6px;
+      }
+
+      nav.main-nav a {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+
+      .bells-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-box,
+      .bell-card,
+      .note-card {
+        padding: 16px;
+      }
+
+      table {
+        min-width: 340px;
+      }
+
+      thead th,
+      tbody td {
+        padding: 9px 10px;
+        font-size: 0.86rem;
+      }
+    }
+
+    @media print {
+      .topbar, header.site-header, .controls-bar, .filters-row, .btn-print, footer.site-footer {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .section-box {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-badge">
+        <span class="gold-dot"></span>
+        <span>Deir Abi Said Secondary School for Boys — Schedule &amp; Hours</span>
+      </div>
+      <div>35-Minute Periods — One 15-Minute Break</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-title">Deir Abi Said Secondary School for Boys</div>
+        <div class="brand-sub">Class &amp; Exam Organization (Grades 4 – 10)</div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="news.html">News</a>
+        <a href="schedule.html" class="active">Schedule</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <span>Schedule</span>
+      </div>
+      <h1>Class <span>Schedules &amp; School Hours</span></h1>
+      <p>
+        View daily bell times (35-minute periods and one 15-minute break), weekly schedules from Grade 4 to Grade 10, and internal exam dates at Deir Abi Said Secondary School for Boys.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="section-box" aria-labelledby="bells-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <div>
+            <h2 id="bells-heading">Daily Bell &amp; Period Times</h2>
+            <p id="bellsSubtitle">35-minute periods — One 15-minute break</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bells-grid" id="bellsGrid"></div>
+    </section>
+
+    <section class="section-box" aria-labelledby="weekly-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <div>
+            <h2 id="weekly-heading">Weekly Schedule (Grades 4 – 10)</h2>
+            <p id="weeklySubtitle">Grades 4 &amp; 5: up to Period 6 — Grades 6 to 10: up to Period 7</p>
+          </div>
+        </div>
+        <button type="button" class="btn-print" onclick="window.print()">Print Schedule</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="gradeSelect" class="control-label">Grade:</label>
+          <select id="gradeSelect" class="form-select">
+            <option value="grade4">Grade 4 (6 Periods)</option>
+            <option value="grade5">Grade 5 (6 Periods)</option>
+            <option value="grade6">Grade 6 (7 Periods)</option>
+            <option value="grade7">Grade 7 (7 Periods)</option>
+            <option value="grade8">Grade 8 (7 Periods)</option>
+            <option value="grade9">Grade 9 (7 Periods)</option>
+            <option value="grade10" selected>Grade 10 (7 Periods)</option>
+          </select>
+        </div>
+
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Days of the Week">
+          <button type="button" class="tab-btn active" data-day="Sunday">Sunday</button>
+          <button type="button" class="tab-btn" data-day="Monday">Monday</button>
+          <button type="button" class="tab-btn" data-day="Tuesday">Tuesday</button>
+          <button type="button" class="tab-btn" data-day="Wednesday">Wednesday</button>
+          <button type="button" class="tab-btn" data-day="Thursday">Thursday</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>Time</th>
+              <th>Subject</th>
+            </tr>
+          </thead>
+          <tbody id="weeklyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-box" aria-labelledby="exams-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <div>
+            <h2 id="exams-heading">School Exams &amp; Tests Schedule</h2>
+            <p>Monthly test dates and internal assessments for Grades 4 to 10</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-pills" id="examFilters">
+          <button type="button" class="filter-btn active" data-filter="all">All Grades</button>
+          <button type="button" class="filter-btn" data-filter="Grade 4">Grade 4</button>
+          <button type="button" class="filter-btn" data-filter="Grade 5">Grade 5</button>
+          <button type="button" class="filter-btn" data-filter="Grade 6">Grade 6</button>
+          <button type="button" class="filter-btn" data-filter="Grade 7">Grade 7</button>
+          <button type="button" class="filter-btn" data-filter="Grade 8">Grade 8</button>
+          <button type="button" class="filter-btn" data-filter="Grade 9">Grade 9</button>
+          <button type="button" class="filter-btn" data-filter="Grade 10">Grade 10</button>
+        </div>
+
+        <input
+          type="search"
+          id="examSearch"
+          class="form-input"
+          placeholder="Search by subject or day..."
+          aria-label="Search exams schedule"
+        />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Grade</th>
+              <th>Subject</th>
+              <th>Duration &amp; Time</th>
+            </tr>
+          </thead>
+          <tbody id="examsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-box" aria-labelledby="notes-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <div>
+            <h2 id="notes-heading">Attendance &amp; Punctuality Guidelines</h2>
+            <p>Key organizational rules for students and parents</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card">
+          <h3>Morning Punctuality</h3>
+          <p>Students should arrive at Deir Abi Said Secondary School for Boys before 07:45 AM to join the morning assembly.</p>
+        </div>
+        <div class="note-card">
+          <h3>Break &amp; Class Transitions</h3>
+          <p>There is one 15-minute break (09:45 – 10:00 AM), and students return promptly to classrooms when the bell rings for 35-minute periods.</p>
+        </div>
+        <div class="note-card">
+          <h3>Absence &amp; Leave</h3>
+          <p>Administrative approval is required for urgent leave or absences in accordance with official school procedures.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Deir Abi Said Secondary School for Boys</h4>
+          <p>An educational institution dedicated to academic achievement, leadership character, and student discipline.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Site Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Administrative Hours</h4>
+          <ul>
+            <li>Sun – Thu: 07:45 AM – 01:30 PM</li>
+            <li>Parent visits during scheduled hours</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>All Rights Reserved &copy; Deir Abi Said Secondary School for Boys</span>
+        <span>Navy &amp; Gold Identity</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const sixPeriodSlots = [
+      { period: "Period 1", time: "08:00 – 08:35 AM" },
+      { period: "Period 2", time: "08:35 – 09:10 AM" },
+      { period: "Period 3", time: "09:10 – 09:45 AM" },
+      { period: "Period 4", time: "10:00 – 10:35 AM" },
+      { period: "Period 5", time: "10:35 – 11:10 AM" },
+      { period: "Period 6", time: "11:10 – 11:45 AM" }
+    ];
+
+    const sevenPeriodSlots = [
+      ...sixPeriodSlots,
+      { period: "Period 7", time: "11:45 AM – 12:20 PM" }
+    ];
+
+    const schedulesData = {
+      "grade4": {
+        periodsCount: 6,
+        label: "Grade 4 (6 Periods)",
+        days: {
+          "Sunday": ["Arabic Language", "Mathematics", "Islamic Education", "English Language", "Science", "Social Studies"],
+          "Monday": ["Mathematics", "Arabic Language", "English Language", "Science", "Physical Education", "Art Education"],
+          "Tuesday": ["Arabic Language", "Mathematics", "Islamic Education", "English Language", "Social Studies", "Computer Science"],
+          "Wednesday": ["Science", "Arabic Language", "Mathematics", "English Language", "Islamic Education", "Vocational Education"],
+          "Thursday": ["Arabic Language", "Mathematics", "English Language", "Science", "Social Studies", "Student Guidance"]
+        }
+      },
+      "grade5": {
+        periodsCount: 6,
+        label: "Grade 5 (6 Periods)",
+        days: {
+          "Sunday": ["Mathematics", "Arabic Language", "English Language", "Science", "Islamic Education", "Social Studies"],
+          "Monday": ["Arabic Language", "Mathematics", "Science", "English Language", "Physical Education", "Computer Science"],
+          "Tuesday": ["Mathematics", "English Language", "Arabic Language", "Islamic Education", "Social Studies", "Art Education"],
+          "Wednesday": ["Arabic Language", "Science", "Mathematics", "English Language", "Islamic Education", "Vocational Education"],
+          "Thursday": ["Mathematics", "Arabic Language", "Science", "English Language", "Social Studies", "Student Guidance"]
+        }
+      },
+      "grade6": {
+        periodsCount: 7,
+        label: "Grade 6 (7 Periods)",
+        days: {
+          "Sunday": ["Arabic Language", "Mathematics", "Science", "English Language", "Islamic Education", "Social Studies", "Computer Science"],
+          "Monday": ["Mathematics", "English Language", "Arabic Language", "Science", "Physical Education", "Vocational Education", "Art Education"],
+          "Tuesday": ["Science", "Arabic Language", "Mathematics", "English Language", "Social Studies", "Islamic Education", "Review"],
+          "Wednesday": ["Mathematics", "Arabic Language", "English Language", "Islamic Education", "Science", "Computer Science", "Social Studies"],
+          "Thursday": ["Arabic Language", "Mathematics", "Science", "English Language", "Social Studies", "Islamic Education", "Student Guidance"]
+        }
+      },
+      "grade7": {
+        periodsCount: 7,
+        label: "Grade 7 (7 Periods)",
+        days: {
+          "Sunday": ["Mathematics", "Arabic Language", "English Language", "Science", "Islamic Education", "History", "Computer Science"],
+          "Monday": ["Arabic Language", "Mathematics", "Science", "English Language", "Geography", "Physical Education", "Civic Education"],
+          "Tuesday": ["Mathematics", "English Language", "Arabic Language", "Science", "Islamic Education", "History", "Vocational Education"],
+          "Wednesday": ["Arabic Language", "Mathematics", "History", "English Language", "Science", "Civic Education", "Geography"],
+          "Thursday": ["Mathematics", "Arabic Language", "English Language", "Science", "Geography", "Islamic Education", "Student Guidance"]
+        }
+      },
+      "grade8": {
+        periodsCount: 7,
+        label: "Grade 8 (7 Periods)",
+        days: {
+          "Sunday": ["Arabic Language", "Mathematics", "Science", "English Language", "Islamic Education", "Geography", "Computer Science"],
+          "Monday": ["Mathematics", "Science", "Arabic Language", "English Language", "History", "Physical Education", "Civic Education"],
+          "Tuesday": ["English Language", "Mathematics", "Arabic Language", "Science", "Islamic Education", "Geography", "Vocational Education"],
+          "Wednesday": ["Science", "Arabic Language", "Mathematics", "English Language", "Civic Education", "History", "Islamic Education"],
+          "Thursday": ["Arabic Language", "Mathematics", "Science", "English Language", "History", "Geography", "Student Guidance"]
+        }
+      },
+      "grade9": {
+        periodsCount: 7,
+        label: "Grade 9 (7 Periods)",
+        days: {
+          "Sunday": ["Mathematics", "Arabic Language", "Physics", "English Language", "Islamic Education", "History", "Computer Science"],
+          "Monday": ["Arabic Language", "Mathematics", "Chemistry", "English Language", "Geography", "Physical Education", "Civic Education"],
+          "Tuesday": ["Biology", "Mathematics", "English Language", "Arabic Language", "Islamic Education", "History", "Vocational Education"],
+          "Wednesday": ["Mathematics", "Physics", "Arabic Language", "English Language", "Civic Education", "Chemistry", "Geography"],
+          "Thursday": ["Arabic Language", "Mathematics", "Chemistry", "English Language", "Biology", "Islamic Education", "Student Guidance"]
+        }
+      },
+      "grade10": {
+        periodsCount: 7,
+        label: "Grade 10 (7 Periods)",
+        days: {
+          "Sunday": ["Mathematics", "Arabic Language", "Physics", "English Language", "Islamic Education", "History", "Computer Science"],
+          "Monday": ["Mathematics", "Chemistry", "Arabic Language", "Earth & Environmental Science", "English Language", "Physical Education", "Civic Education"],
+          "Tuesday": ["Biology", "Mathematics", "English Language", "Arabic Language", "Geography", "Physics", "Chemistry"],
+          "Wednesday": ["Mathematics", "Physics", "Arabic Language", "Civic Education", "English Language", "Islamic Education", "Earth & Environmental Science"],
+          "Thursday": ["Arabic Language", "Mathematics", "Chemistry", "English Language", "Biology", "History", "Student Guidance"]
+        }
+      }
+    };
+
+    const examsData = [
+      { day: "Sunday", grade: "Grade 4", subject: "Arabic Language", time: "08:30 – 09:05 AM" },
+      { day: "Sunday", grade: "Grade 10", subject: "Mathematics", time: "08:30 – 09:05 AM" },
+      { day: "Monday", grade: "Grade 5", subject: "Mathematics", time: "08:30 – 09:05 AM" },
+      { day: "Monday", grade: "Grade 9", subject: "Physics", time: "08:30 – 09:05 AM" },
+      { day: "Tuesday", grade: "Grade 6", subject: "Science", time: "08:30 – 09:05 AM" },
+      { day: "Tuesday", grade: "Grade 8", subject: "English Language", time: "08:30 – 09:05 AM" },
+      { day: "Wednesday", grade: "Grade 7", subject: "Mathematics", time: "08:30 – 09:05 AM" },
+      { day: "Wednesday", grade: "Grade 10", subject: "Arabic Language", time: "08:30 – 09:05 AM" },
+      { day: "Thursday", grade: "Grade 9", subject: "Arabic Language", time: "08:30 – 09:05 AM" },
+      { day: "Sunday", grade: "Grade 8", subject: "Science", time: "08:30 – 09:05 AM" }
+    ];
+
+    let selectedGrade = "grade10";
+    let selectedDay = "Sunday";
+    let selectedExamFilter = "all";
+    let examSearchQuery = "";
+
+    const bellsGrid = document.getElementById("bellsGrid");
+    const bellsSubtitle = document.getElementById("bellsSubtitle");
+    const gradeSelect = document.getElementById("gradeSelect");
+    const dayTabs = document.getElementById("dayTabs");
+    const weeklyTableBody = document.getElementById("weeklyTableBody");
+    const examFilters = document.getElementById("examFilters");
+    const examSearch = document.getElementById("examSearch");
+    const examsTableBody = document.getElementById("examsTableBody");
+
+    function renderBellCards(gradeInfo) {
+      const hasSeventh = gradeInfo.periodsCount === 7;
+      bellsSubtitle.textContent = hasSeventh
+        ? `35-minute periods and one 15-minute break — ${gradeInfo.label} (Periods 1 to 7)`
+        : `35-minute periods and one 15-minute break — ${gradeInfo.label} (Periods 1 to 6)`;
+
+      const cards = [
+        { label: "Morning Assembly", time: "07:45 – 08:00 AM", note: "Arrive 10 minutes before assembly", isBreak: false },
+        { label: "Period 1", time: "08:00 – 08:35 AM", note: "35-minute period", isBreak: false },
+        { label: "Period 2", time: "08:35 – 09:10 AM", note: "35-minute period", isBreak: false },
+        { label: "Period 3", time: "09:10 – 09:45 AM", note: "35-minute period", isBreak: false },
+        { label: "Break", time: "09:45 – 10:00 AM", note: "One 15-minute break", isBreak: true },
+        { label: "Period 4", time: "10:00 – 10:35 AM", note: "35-minute period", isBreak: false },
+        { label: "Period 5", time: "10:35 – 11:10 AM", note: "35-minute period", isBreak: false },
+        { label: "Period 6", time: "11:10 – 11:45 AM", note: hasSeventh ? "35-minute period" : "End of day for Grades 4 & 5", isBreak: false }
+      ];
+
+      if (hasSeventh) {
+        cards.push({
+          label: "Period 7",
+          time: "11:45 AM – 12:20 PM",
+          note: "35-minute period (Grades 6–10)",
+          isBreak: false
+        });
+      }
+
+      bellsGrid.innerHTML = cards.map((c) => `
+        <div class="bell-card ${c.isBreak ? "break-card" : ""}">
+          <div class="bell-label">${c.label}</div>
+          <div class="bell-time">${c.time}</div>
+          <div class="bell-note">${c.note}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderWeeklySchedule() {
+      const gradeInfo = schedulesData[selectedGrade];
+      const slots = gradeInfo.periodsCount === 7 ? sevenPeriodSlots : sixPeriodSlots;
+      const daySubjects = gradeInfo.days[selectedDay] || [];
+
+      renderBellCards(gradeInfo);
+
+      weeklyTableBody.innerHTML = slots.map((slot, idx) => {
+        const sub = daySubjects[idx] || "—";
+        return `
+          <tr>
+            <td><span class="period-pill">${slot.period}</span></td>
+            <td><strong>${slot.time}</strong></td>
+            <td><span class="subject-name">${sub}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderExamsTable() {
+      const q = examSearchQuery.trim().toLowerCase();
+      const filtered = examsData.filter((row) => {
+        const matchGrade = selectedExamFilter === "all" || row.grade === selectedExamFilter;
+        const matchSearch =
+          !q ||
+          row.subject.toLowerCase().includes(q) ||
+          row.day.toLowerCase().includes(q) ||
+          row.grade.toLowerCase().includes(q);
+        return matchGrade && matchSearch;
+      });
+
+      if (!filtered.length) {
+        examsTableBody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; padding:22px; color:#5c6d7e;">
+              No exam dates match your search or selected grade filter.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      examsTableBody.innerHTML = filtered.map((row) => `
+        <tr>
+          <td><strong>${row.day}</strong></td>
+          <td><span class="grade-tag">${row.grade}</span></td>
+          <td><span class="subject-name">${row.subject}</span></td>
+          <td>${row.time}</td>
+        </tr>
+      `).join("");
+    }
+
+    gradeSelect.addEventListener("change", (e) => {
+      selectedGrade = e.target.value;
+      renderWeeklySchedule();
+    });
+
+    dayTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      dayTabs.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedDay = btn.dataset.day;
+      renderWeeklySchedule();
+    });
+
+    examFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      examFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedExamFilter = btn.dataset.filter;
+      renderExamsTable();
+    });
+
+    examSearch.addEventListener("input", (e) => {
+      examSearchQuery = e.target.value;
+      renderExamsTable();
+    });
+
+    renderWeeklySchedule();
+    renderExamsTable();
+  </script>
+</body>
+</html>

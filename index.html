@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Deir Abi Said Secondary School for Boys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-light: #193f63;
+      --gold: #D4AF37;
+      --gold-light: #f3df9b;
+      --gold-soft: #f5ebd0;
+      --gold-hover: #be9821;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #182635;
+      --muted: #5c6d7e;
+      --border: #dfe6ee;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: ltr;
+    }
+
+    h1, h2, h3, h4, .brand-title, .btn, .stat-num {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy-dark);
+      color: #e6edf5;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .gold-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Header & Navigation */
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(9, 26, 43, 0.22);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.main-nav a {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #e8eef5;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav.main-nav a:hover {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom-color: rgba(212, 175, 55, 0.6);
+    }
+
+    nav.main-nav a.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-bottom-color: var(--gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      background:
+        radial-gradient(circle at 18% 25%, rgba(212, 175, 55, 0.14), transparent 45%),
+        linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 56px 0 52px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #e2eaf3;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .notice-panel {
+      background: rgba(9, 26, 43, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .notice-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .notice-panel-head h2 {
+      font-size: 1.12rem;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notice-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .notice-item strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .notice-item span {
+      color: #c8d6e5;
+      font-size: 0.85rem;
+    }
+
+    /* Main Content */
+    main {
+      padding: 40px 0 58px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .accent-bar {
+      width: 6px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-link {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .quick-card {
+      display: block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-top-color: var(--gold);
+    }
+
+    .quick-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #7c5d09;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .quick-card h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .quick-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .news-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .news-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .news-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .news-card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .news-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .read-link {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .read-link:hover {
+      color: var(--gold-hover);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #d8e2ec;
+      padding: 34px 0 22px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #a9bacb;
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid,
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .news-preview-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: 0.84rem;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .brand-title {
+        font-size: 0.98rem;
+      }
+
+      nav.main-nav {
+        width: 100%;
+        gap: 6px;
+      }
+
+      nav.main-nav a {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        padding: 36px 0 32px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .stats-grid,
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-box,
+      .notice-panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-badge">
+        <span class="gold-dot"></span>
+        <span>Deir Abi Said Secondary School for Boys — Official Portal</span>
+      </div>
+      <div>Deir Abi Said — Al-Kourah District</div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-title">Deir Abi Said Secondary School for Boys</div>
+        <div class="brand-sub">Academic Excellence &amp; Educational Discipline</div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="news.html">News</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-kicker">Current Academic Year</span>
+        <h1>Welcome to <span>Deir Abi Said Secondary School for Boys</span></h1>
+        <p>
+          Dedicated to preparing ambitious and knowledgeable students who combine solid academic achievement with behavioral discipline and leadership spirit in an organized learning environment.
+        </p>
+        <div class="hero-actions">
+          <a href="schedule.html" class="btn btn-gold">View Schedule &amp; Hours</a>
+          <a href="news.html" class="btn btn-outline">Latest News &amp; Activities</a>
+        </div>
+      </div>
+
+      <aside class="notice-panel" aria-label="Quick Notices">
+        <div class="notice-panel-head">
+          <h2>Quick Notices &amp; Announcements</h2>
+          <span class="gold-dot"></span>
+        </div>
+        <ul class="notice-list">
+          <li class="notice-item">
+            <strong>Regular Morning Attendance</strong>
+            <span>Morning assembly starts at 07:45 AM from Sunday to Thursday.</span>
+          </li>
+          <li class="notice-item">
+            <strong>Internal Exam Schedules</strong>
+            <span>Monthly test dates are published on the Schedule page.</span>
+          </li>
+          <li class="notice-item">
+            <strong>School Administration Contact</strong>
+            <span>Parents can send inquiries or visit during approved hours.</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Quick Stats -->
+    <section class="stats-grid" aria-label="Quick Overview">
+      <div class="stat-card">
+        <div class="stat-num">7 Periods</div>
+        <div class="stat-label">Organized daily class structure</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">07:45 AM</div>
+        <div class="stat-label">Morning assembly start time</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5 Sections</div>
+        <div class="stat-label">Complete pages for students &amp; families</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Ongoing</div>
+        <div class="stat-label">Academic &amp; activity follow-up</div>
+      </div>
+    </section>
+
+    <!-- Quick Access -->
+    <section class="section-box" aria-labelledby="quick-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <h2 id="quick-heading">Main Pages &amp; Services</h2>
+        </div>
+        <a href="about.html" class="section-link">About the School</a>
+      </div>
+
+      <div class="quick-grid">
+        <a href="about.html" class="quick-card">
+          <span class="quick-tag">Identity &amp; Vision</span>
+          <h3>About</h3>
+          <p>Learn about the mission, educational values, and background of Deir Abi Said Secondary School for Boys.</p>
+        </a>
+
+        <a href="news.html" class="quick-card">
+          <span class="quick-tag">Daily Updates</span>
+          <h3>News</h3>
+          <p>Browse school announcements, student events, and educational initiatives.</p>
+        </a>
+
+        <a href="schedule.html" class="quick-card">
+          <span class="quick-tag">School Organization</span>
+          <h3>Schedule</h3>
+          <p>Check daily bell times, weekly grade timetables, and exam dates.</p>
+        </a>
+
+        <a href="contact.html" class="quick-card">
+          <span class="quick-tag">Administration</span>
+          <h3>Contact</h3>
+          <p>Reach school administration, check visiting hours, and send your inquiry directly.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Latest News Preview -->
+    <section class="section-box" aria-labelledby="news-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <h2 id="news-heading">Latest News &amp; Announcements</h2>
+        </div>
+        <a href="news.html" class="section-link">View All News</a>
+      </div>
+
+      <div class="news-preview-grid">
+        <article class="news-card">
+          <div>
+            <div class="news-meta">Academic Notice &bull; Schedule &amp; Exams</div>
+            <h3>School Term Test Schedule Published</h3>
+            <p>The school administration announced internal exam dates across grades with search and filter options on the schedule page.</p>
+          </div>
+          <a href="schedule.html" class="read-link">Go to Schedule &rarr;</a>
+        </article>
+
+        <article class="news-card">
+          <div>
+            <div class="news-meta">School Hours &bull; Discipline</div>
+            <h3>Morning Assembly &amp; Daily Period Times</h3>
+            <p>Deir Abi Said Secondary School for Boys emphasizes early arrival and orderly movement between classes and labs.</p>
+          </div>
+          <a href="news.html" class="read-link">Read Details &rarr;</a>
+        </article>
+
+        <article class="news-card">
+          <div>
+            <div class="news-meta">Community &bull; Parents</div>
+            <h3>Parent Inquiries &amp; School Visits</h3>
+            <p>School administration receives parent inquiries and visits during official hours to support student progress.</p>
+          </div>
+          <a href="contact.html" class="read-link">Contact Administration &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Deir Abi Said Secondary School for Boys</h4>
+          <p>An educational institution focused on developing knowledge, discipline, and responsibility in secondary students.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Site Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact &amp; Hours</h4>
+          <ul>
+            <li>Deir Abi Said — Al-Kourah District</li>
+            <li>Sun – Thu: 07:45 AM – 01:30 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>All Rights Reserved &copy; Deir Abi Said Secondary School for Boys</span>
+        <span>Responsive English Design</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

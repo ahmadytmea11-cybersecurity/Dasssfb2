@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Deir Abi Said Secondary School for Boys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-light: #193f63;
+      --gold: #D4AF37;
+      --gold-light: #f3df9b;
+      --gold-soft: #f5ebd0;
+      --gold-hover: #be9821;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #182635;
+      --muted: #5c6d7e;
+      --border: #dfe6ee;
+      --success-bg: #eef7f1;
+      --success-text: #1b6b3a;
+      --error-bg: #fdf0f0;
+      --error-text: #9b2226;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: ltr;
+    }
+
+    h1, h2, h3, h4, .brand-title, .btn, label {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy-dark);
+      color: #e6edf5;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .gold-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Header & Navigation */
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(9, 26, 43, 0.22);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.main-nav a {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #e8eef5;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav.main-nav a:hover {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom-color: rgba(212, 175, 55, 0.6);
+    }
+
+    nav.main-nav a.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-bottom-color: var(--gold);
+    }
+
+    /* Page Hero */
+    .page-hero {
+      background:
+        radial-gradient(circle at 18% 25%, rgba(212, 175, 55, 0.14), transparent 45%),
+        linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 46px 0 42px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #d0dce8;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb span.sep {
+      color: var(--gold);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 span {
+      color: var(--gold);
+    }
+
+    .page-hero p {
+      max-width: 760px;
+      color: #e1e9f2;
+      font-size: 1.05rem;
+    }
+
+    /* Main Content */
+    main {
+      padding: 36px 0 56px;
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .accent-bar {
+      width: 6px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-head h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    input.form-control,
+    select.form-control,
+    textarea.form-control {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #cad5e2;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    textarea.form-control {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    input.form-control:focus,
+    select.form-control:focus,
+    textarea.form-control:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.12);
+    }
+
+    .form-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--navy);
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: 2px solid var(--gold);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .alert-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #b8dec6;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-box.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border-color: #f1bcbc;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #d8e2ec;
+      padding: 34px 0 22px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #a9bacb;
+    }
+
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: 0.84rem;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .brand-title {
+        font-size: 0.98rem;
+      }
+
+      nav.main-nav {
+        width: 100%;
+        gap: 6px;
+      }
+
+      nav.main-nav a {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-actions .btn-primary,
+      .form-actions .btn-gold {
+        width: 100%;
+        text-align: center;
+      }
+
+      .section-box {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-badge">
+        <span class="gold-dot"></span>
+        <span>Deir Abi Said Secondary School for Boys — Administration &amp; Contact</span>
+      </div>
+      <div>Receiving Inquiries During Official School Hours</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-title">Deir Abi Said Secondary School for Boys</div>
+        <div class="brand-sub">Communication &amp; Administration</div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="news.html">News</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <span>Contact</span>
+      </div>
+      <h1>Contact <span>School Administration</span></h1>
+      <p>
+        We welcome communication from parents, students, and the local community with Deir Abi Said Secondary School for Boys.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-box">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <div>
+          <h2>Send a Message or Inquiry</h2>
+          <p>Messages are delivered directly to the school's designated email through the form</p>
+        </div>
+      </div>
+
+      <form id="contactForm" action="https://formsubmit.co/ajax/ahmadytmea11@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Message from Deir Abi Said Secondary School for Boys Website" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="senderName">Full Name *</label>
+            <input type="text" id="senderName" name="Full Name" class="form-control" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="senderRole">Role *</label>
+            <select id="senderRole" name="Role" class="form-control" required>
+              <option value="">Select role</option>
+              <option value="Parent / Guardian">Parent / Guardian</option>
+              <option value="Student">Student</option>
+              <option value="Visitor">Visitor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="senderPhone">Phone Number *</label>
+            <input type="tel" id="senderPhone" name="Phone Number" class="form-control" placeholder="07XXXXXXXX" required />
+          </div>
+
+          <div class="form-group">
+            <label for="department">Department *</label>
+            <select id="department" name="Department" class="form-control" required>
+              <option value="">Select department</option>
+              <option value="School Administration">School Administration</option>
+              <option value="Academic Affairs & Schedules">Academic Affairs &amp; Schedules</option>
+              <option value="Student Guidance & Counseling">Student Guidance &amp; Counseling</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="subject">Subject *</label>
+            <input type="text" id="subject" name="Subject" class="form-control" placeholder="Enter message subject" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="message">Message Details *</label>
+            <textarea id="message" name="Message Details" class="form-control" placeholder="Write your message clearly..." required></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn-primary">Send Message</button>
+          <button type="button" id="copySummaryBtn" class="btn-gold">Copy Message Summary</button>
+        </div>
+
+        <div id="formAlert" class="alert-box" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Deir Abi Said Secondary School for Boys</h4>
+          <p>Working in educational partnership with families and the local community in Al-Kourah District.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Site Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact &amp; Hours</h4>
+          <ul>
+            <li>Deir Abi Said — Al-Kourah District</li>
+            <li>Sun – Thu: 07:45 AM – 01:30 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>All Rights Reserved &copy; Deir Abi Said Secondary School for Boys</span>
+        <span>Official Contact Interface</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formAlert = document.getElementById("formAlert");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+
+    function buildMessageSummary() {
+      const name = document.getElementById("senderName").value.trim() || "Not specified";
+      const role = document.getElementById("senderRole").value || "Not specified";
+      const phone = document.getElementById("senderPhone").value.trim() || "Not specified";
+      const dept = document.getElementById("department").value || "Not specified";
+      const subj = document.getElementById("subject").value.trim() || "Not specified";
+      const msg = document.getElementById("message").value.trim() || "Not specified";
+
+      return [
+        "Deir Abi Said Secondary School for Boys",
+        "Name: " + name,
+        "Role: " + role,
+        "Phone: " + phone,
+        "Department: " + dept,
+        "Subject: " + subj,
+        "Message: " + msg
+      ].join("\n");
+    }
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      formAlert.classList.remove("show", "error");
+
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" }
+        });
+
+        const result = await response.json();
+        if (response.ok && (result.success === "true" || result.success === true)) {
+          formAlert.textContent = "Your message has been sent successfully to the school email.";
+          formAlert.classList.add("show");
+          contactForm.reset();
+        } else {
+          throw new Error("Send failed");
+        }
+      } catch {
+        formAlert.textContent = "Direct sending is currently unavailable. Please check your internet connection and try again.";
+        formAlert.classList.add("show", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    });
+
+    copySummaryBtn.addEventListener("click", async () => {
+      const summary = buildMessageSummary();
+      formAlert.classList.remove("error");
+      try {
+        await navigator.clipboard.writeText(summary);
+        formAlert.textContent = "Message summary copied to clipboard.";
+      } catch {
+        formAlert.textContent = "Message summary is ready; you can copy it manually from the fields above.";
+      }
+      formAlert.classList.add("show");
+    });
+  </script>
+</body>
+</html>
